@@ -28,7 +28,7 @@ export const works: WorkCardType[] = [
     forks: 0,
   },
   {
-    title: "LumiTerm",
+    title: "Lumi-Term",
     description: "GPU-rendered terminal emulator written in rust",
     year: 2026,
     link: "https://github.com/IzonIcy/LumiTerm",
@@ -67,5 +67,9 @@ export const works: WorkCardType[] = [
     title: "FabOps Sentinel",
     description: "ai vision monitoring for 3D printers",
     year: 2026,
+    link: "https://github.com/IzonIcy/fabops-sentinel",
+    language: "Python",
+    stars: 0,
+    forks: 0,
   },
 ];

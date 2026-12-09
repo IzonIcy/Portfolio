@@ -36,7 +36,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     result:
-      "Scan, reconcile, tile, and apply works against real windows. Float and directional focus hotkeys run through a CGEventTap, config hot-reloads live, and 82 tests cover the pure half.",
+      "Scan, reconcile, tile, and apply works against real windows. Float and directional focus hotkeys run through a CGEventTap, config hot-reloads live, and 108 tests cover the pure half.",
   },
   {
     slug: "lumicomp",
@@ -90,7 +90,115 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     result:
-      "68 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. The screen renders through egui, and tabs and scrollback search are wired to keys.",
+      "68 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. 74 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. The screen renders through egui, and tabs, scrollback search, and the agent sidebar are wired to keys.",
+  },
+  {
+    slug: "fabops-sentinel",
+    title: "FabOps Sentinel",
+    summary:
+      "A vision monitoring app for 3D printers, laser cutters, and CNC machines that texts you when a job goes wrong.",
+    year: 2026,
+    repo: "https://github.com/IzonIcy/fabops-sentinel",
+    stack: ["FastAPI", "SQLite", "Next.js", "Ollama", "Twilio"],
+    problem:
+      "A nine hour print fails at hour six and nobody is standing there. The cameras I could buy alert on motion or temperature, which is not the same question as whether the part looks wrong.",
+    decisions: [
+      {
+        title: "The vision endpoint is a URL",
+        body: "The call is plain OpenAI chat completions, so a hosted provider and an Ollama box on the shop network are the same code path with a different base URL. Frames from someone's workshop do not have to leave the building to get judged.",
+      },
+      {
+        title: "Closed by default",
+        body: "With a token configured, every API route wants a bearer header. Without one, the API serves loopback clients and rejects everything else with a 503, so a port left open by accident is not an open API. The debug routes stay off unless an environment variable turns them on, and analysis is rate limited per client.",
+      },
+      {
+        title: "The dashboard polls",
+        body: "Live state, incidents, analytics, and reports read from the API on a timer instead of holding a socket. It is one less connection to lose on a shop network, and it keeps the backend a plain request and response service.",
+      },
+    ],
+    result:
+      "A frame goes to the model every few seconds, a warning or stop verdict opens an incident, saves the frame, and fires an SMS, and the dashboard shows the session as it runs. The stack starts with docker compose up. The eval harness ships without a recorded baseline because no machine that touched the repo has had a vision endpoint.",
+  },
+  {
+    slug: "ai-chef",
+    title: "Ai-Chef",
+    summary:
+      "A terminal app that turns the ingredients in your kitchen into recipes you can cook now, plus a week of meals.",
+    year: 2026,
+    repo: "https://github.com/IzonIcy/Ai-Chef",
+    stack: ["Python", "Rich", "pytest", "OpenAI API"],
+    problem:
+      "Recipe search starts from a recipe and works backwards to a shopping list. The moment I actually need help is standing in front of three ingredients with no plan, and every tool wanted me to know the dish already.",
+    decisions: [
+      {
+        title: "Show the gap, not just the match",
+        body: "The finder answers two questions in one table: what you can cook right now, and what each remaining recipe is still missing. A list of near misses with the missing ingredient next to each one is more useful than a list of exact hits.",
+      },
+      {
+        title: "The no-key path is a real path",
+        body: "Search, the pantry, the meal plan, and the grocery export work with no API key at all. The three AI features say they need a key and return to the menu, so a missing key never leaves the app half way through an action.",
+      },
+      {
+        title: "A local endpoint is the same shape",
+        body: "OPENAI_BASE_URL points the AI features at any OpenAI-compatible server, Ollama included. Running it offline is a setting, not a fork.",
+      },
+    ],
+    result:
+      "A menu driven app with pantry tracking, a weekly plan, and grocery exports to CSV and Markdown, with 234 test functions behind it. Matching compares strings, so chicken breast does not find chicken yet, and the built-in library is 19 recipes.",
+  },
+  {
+    slug: "cloud-spend-planning-desk",
+    title: "infrastructure-cost-visualizer",
+    summary:
+      "A cloud cost estimator that answers one what-if in seconds, with no install and no build step.",
+    year: 2026,
+    repo: "https://github.com/IzonIcy/infrastructure-cost-visualizer",
+    stack: ["JavaScript", "Vitest", "Vercel"],
+    problem:
+      "A launch budget lives in a spreadsheet until someone asks what happens if we move this service to reserved capacity, and then it is an afternoon of editing cells. The provider calculators want a region and a SKU per line before they tell you anything.",
+    decisions: [
+      {
+        title: "Nothing to build",
+        body: "index.html opens from a checkout, and the same files are what Vercel serves. There is no dev server and no bundle, so what I test locally is what the URL runs.",
+      },
+      {
+        title: "Prices in one module",
+        body: "The pricing multipliers and exchange rates live in calc.js and nowhere else. The unit tests import that module, so the numbers the tests prove are the numbers the browser uses, and the README says which ones are planning figures rather than provider rates.",
+      },
+      {
+        title: "Inference next to GPUs",
+        body: "Hosted per-token inference and rented GPU hours sit in the same worksheet with a break-even token volume, because the choice between them is a volume question and a spreadsheet makes it look like a price question.",
+      },
+    ],
+    result:
+      "Editable line items, On-Demand, Reserved, and Spot side by side, a 12 month projection with a growth rate, a budget readout, three currencies, URL-shareable scenarios, and CSV export. The rates are planning figures, so it needs a quote before the number goes in front of finance.",
+  },
+  {
+    slug: "unheard-voices",
+    title: "UnHeard-Voices",
+    summary:
+      "An interactive timeline and constellation of 60 events that mainstream history tends to skip.",
+    year: 2026,
+    repo: "https://github.com/IzonIcy/UnHeard-Voices",
+    stack: ["React", "Canvas 2D", "Vite", "Vitest"],
+    problem:
+      "A listicle of overlooked history reads the same as any other list. I wanted to see the shape of it, which decades are dense and which are empty, in a view that draws itself rather than a charting library doing it.",
+    decisions: [
+      {
+        title: "Draw it, do not chart it",
+        body: "One canvas component draws both the timeline and the constellation, so the two views share the backing store, the redraw scheduling, and the pointer handling instead of meeting at an abstraction the library chose.",
+      },
+      {
+        title: "Layout from identity, not from the filter",
+        body: "Constellation positions come from a hash of the event id, never from the current filter, so hiding a category does not reshuffle the graph under the cursor. The layout is a pure function and the test can check it without a canvas.",
+      },
+      {
+        title: "The URL is the state",
+        body: "Search, categories, and the selected event survive as query parameters written with replaceState. A view is shareable, the back button behaves, and there is no saved state to sync.",
+      },
+    ],
+    result:
+      "60 events from 1712 to 2025 with search, category filters, a detail panel, and two views, live on Vercel. The dataset has a schema test bounding the years, and rendering is tuned for 60 events with no virtualization.",
   },
 ];
 
