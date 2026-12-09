@@ -90,7 +90,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     result:
-      "68 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. 74 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. The screen renders through egui, and tabs, scrollback search, and the agent sidebar are wired to keys.",
+      "74 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. The screen renders through egui, and tabs, scrollback search, and the agent sidebar are wired to keys.",
   },
   {
     slug: "fabops-sentinel",
@@ -113,11 +113,11 @@ export const caseStudies: CaseStudy[] = [
       },
       {
         title: "The dashboard polls",
-        body: "Live state, incidents, analytics, and reports read from the API on a timer instead of holding a socket. It is one less connection to lose on a shop network, and it keeps the backend a plain request and response service.",
+        body: "The dashboard home reads from the API on a timer instead of holding a socket. It is one less connection to lose on a shop network, and it keeps the backend a plain request and response service. The other views fetch when they open.",
       },
     ],
     result:
-      "A frame goes to the model every few seconds, a warning or stop verdict opens an incident, saves the frame, and fires an SMS, and the dashboard shows the session as it runs. The stack starts with docker compose up. The eval harness ships without a recorded baseline because no machine that touched the repo has had a vision endpoint.",
+      "A frame goes to the model every few seconds, a warning or stop verdict opens an incident, saves the frame, and fires an SMS, and the dashboard shows the session as it runs. The stack starts with docker compose up. The first recorded baseline is 10 of 12 frames on Apple's on-device model, and both misses are spaghetti frames it called clean.",
   },
   {
     slug: "ai-chef",
@@ -202,4 +202,4 @@ export const caseStudies: CaseStudy[] = [
   },
 ];
 
-export const caseStudyByTitle = new Map(caseStudies.map((study) => [study.title, study]));
+export const caseStudyBySlug = new Map(caseStudies.map((study) => [study.slug, study]));
