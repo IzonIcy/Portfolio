@@ -6,10 +6,8 @@ interface Props {
   description?: string;
 }
 
-const {
-  title = 'Ryan Bahadori',
-  description = 'Developer and photographer.',
-} = Astro.props;
+const { title = 'Ryan Bahadori', description = 'Developer and photographer.' } =
+  Astro.props;
 
 const canonicalURL = new URL(Astro.url.pathname, Astro.site);
 
