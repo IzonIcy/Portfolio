@@ -13,3 +13,34 @@ const { href, label = 'Index' } = Astro.props;
   </span>
   {label}
 </a>
+
+<style>
+  .page-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--notion-faint);
+    text-decoration: none;
+    margin: 0 0 24px;
+    transition: color var(--dur-quick) ease;
+  }
+  .page-back:hover {
+    color: var(--notion-ink);
+  }
+  .page-back::after {
+    content: none !important;
+  }
+  .back-arrow {
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1;
+    display: inline-block;
+    transition: transform var(--dur-quick) var(--ease-out-soft);
+  }
+  .page-back:hover .back-arrow {
+    transform: translateX(-2px);
+  }
+</style>

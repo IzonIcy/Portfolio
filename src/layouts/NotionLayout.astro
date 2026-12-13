@@ -513,43 +513,6 @@ const isActive = (href: string) => {
         display: none;
       }
 
-      /* Meta link — for "all essays", "all work", "view more" rows
-               Renders as italic muted with subtle chevron, never as a Mention pill */
-      .meta-link {
-        font-style: italic;
-        color: var(--notion-faint);
-        text-decoration: none;
-        transition: color 160ms ease;
-      }
-      .meta-link:hover {
-        color: var(--notion-ink);
-      }
-      .meta-link::after {
-        content: '';
-        display: inline-block;
-        width: 0.6em;
-        height: 0.6em;
-        margin-left: 4px;
-        vertical-align: 0em;
-        background-color: currentColor;
-        opacity: 0.55;
-        -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'><path d='M2.5 5h5M5 2.5L7.5 5 5 7.5' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-        mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'><path d='M2.5 5h5M5 2.5L7.5 5 5 7.5' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
-        -webkit-mask-repeat: no-repeat;
-        mask-repeat: no-repeat;
-        -webkit-mask-position: center;
-        mask-position: center;
-        -webkit-mask-size: contain;
-        mask-size: contain;
-        transition:
-          transform 160ms ease,
-          opacity 160ms ease;
-      }
-      .meta-link:hover::after {
-        opacity: 0.85;
-        transform: translateX(1px);
-      }
-
       /* --- Page body --- */
       .page-body {
         max-width: 720px;
@@ -583,36 +546,6 @@ const isActive = (href: string) => {
         color: var(--notion-muted);
         max-width: 620px;
         margin: 0 0 28px;
-      }
-
-      /* Back-link shown at the top of every non-root page. ↩ glyph + sans. */
-      .page-back {
-        display: inline-flex;
-        align-items: center;
-        gap: 8px;
-        font-family: 'Inter', ui-sans-serif, system-ui, sans-serif;
-        font-size: 14px;
-        font-weight: 400;
-        color: var(--notion-faint);
-        text-decoration: none;
-        margin: 0 0 24px;
-        transition: color var(--dur-quick) ease;
-      }
-      .page-back:hover {
-        color: var(--notion-ink);
-      }
-      .page-back::after {
-        content: none !important;
-      }
-      .page-back .back-arrow {
-        font-family: 'Inter', system-ui, sans-serif;
-        font-size: 16px;
-        line-height: 1;
-        display: inline-block;
-        transition: transform var(--dur-quick) var(--ease-out-soft);
-      }
-      .page-back:hover .back-arrow {
-        transform: translateX(-2px);
       }
 
       /* <main tabindex="-1"> accepts programmatic focus from the skip link,

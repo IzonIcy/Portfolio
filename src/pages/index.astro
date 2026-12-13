@@ -145,6 +145,41 @@ import WriteRow from '@/components/WriteRow.astro';
       background var(--dur-normal) var(--ease-out-soft),
       transform var(--dur-normal) var(--ease-spring);
   }
+
+  .meta-link {
+    font-style: italic;
+    color: var(--notion-faint);
+    text-decoration: none;
+    transition: color 160ms ease;
+  }
+  .meta-link:hover {
+    color: var(--notion-ink);
+  }
+  .meta-link::after {
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-left: 4px;
+    vertical-align: 0em;
+    background-color: currentColor;
+    opacity: 0.55;
+    -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'><path d='M2.5 5h5M5 2.5L7.5 5 5 7.5' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'><path d='M2.5 5h5M5 2.5L7.5 5 5 7.5' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'/></svg>");
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    transition:
+      transform 160ms ease,
+      opacity 160ms ease;
+  }
+  .meta-link:hover::after {
+    opacity: 0.85;
+    transform: translateX(1px);
+  }
 </style>
 
 <script is:inline>
