@@ -218,6 +218,25 @@ const isActive = (href: string) => {
         --notion-selection: rgba(24, 24, 27, 0.12);
       }
 
+      /* No-JS fallback: the head script writes data-theme before paint, so
+         this only applies when scripting is off and the OS prefers dark. */
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme='light']) {
+          --notion-bg: #0f0f10;
+          --notion-ink: #ececef;
+          --notion-muted: #b0b0b8;
+          --notion-faint: #8a8a92;
+          --notion-dim: #3f3f46;
+          --notion-rule: rgba(255, 255, 255, 0.08);
+          --notion-tint: rgba(255, 255, 255, 0.05);
+          --notion-tint-strong: rgba(255, 255, 255, 0.14);
+          --notion-tint-hover: rgba(255, 255, 255, 0.1);
+          --notion-row-hover: rgba(255, 255, 255, 0.04);
+          --notion-row-focus: rgba(255, 255, 255, 0.07);
+          --notion-selection: rgba(255, 255, 255, 0.14);
+        }
+      }
+
       html[data-theme='dark'] {
         --notion-bg: #0f0f10;
         --notion-ink: #ececef;
