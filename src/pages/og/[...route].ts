@@ -10,7 +10,7 @@ type PageMeta = { title: string; description?: string };
 const STATIC_PAGES: Record<string, PageMeta> = {
   index: {
     title: 'Ryan Bahadori',
-    description: 'Developer, wrestler, and photographer.',
+    description: 'Developer and photographer.',
   },
   work: { title: 'Work', description: 'Things I have built and shipped.' },
   resources: {
