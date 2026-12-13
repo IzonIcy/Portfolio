@@ -90,7 +90,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     result:
-      "74 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. The screen renders through egui, and tabs, scrollback search, and the agent sidebar are wired to keys.",
+      "78 tests cover config loading, PTY lifecycle, scroll saturation, scrollback search, wide characters, and SGR span handling. The screen renders through egui, and tabs, scrollback search, and the agent sidebar are wired to keys.",
   },
   {
     slug: "fabops-sentinel",
@@ -144,7 +144,7 @@ export const caseStudies: CaseStudy[] = [
       },
     ],
     result:
-      "A menu driven app with pantry tracking, a weekly plan, and grocery exports to CSV and Markdown, with 234 test functions behind it. Matching compares strings, so chicken breast does not find chicken yet, and the built-in library is 19 recipes.",
+      "A menu driven app with pantry tracking, a weekly plan, and grocery exports to CSV and Markdown, with 252 tests behind it. Matching folds plurals and cut words, so chicken breast finds chicken, and the built-in library is 19 recipes.",
   },
   {
     slug: "cloud-spend-planning-desk",
