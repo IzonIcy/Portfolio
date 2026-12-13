@@ -1,0 +1,15 @@
+---
+interface Props {
+  href: string;
+  label?: string;
+}
+
+const { href, label = 'Index' } = Astro.props;
+---
+
+<a class="page-back" href={href}>
+  <span class="back-arrow" aria-hidden="true">
+    ↩
+  </span>
+  {label}
+</a>

@@ -1,5 +1,6 @@
 ---
 import NotionLayout from '@/layouts/NotionLayout.astro';
+import BackLink from '@/components/BackLink.astro';
 import { caseStudies } from '@/data/caseStudies';
 
 export function getStaticPaths() {
@@ -13,17 +14,12 @@ const { study } = Astro.props;
 ---
 
 <NotionLayout title={study.title} description={study.summary}>
-  <a class="page-back" href="/work">
-    <span class="back-arrow" aria-hidden="true">
-      ↩
-    </span>
-    Work
-  </a>
+  <BackLink href="/work" label="Work" />
   <div class="doc-title">
     {study.title}
     <span class="age">, {study.year}</span>
   </div>
-  <p class="doc-sub">{study.summary}</p>
+  <p class="page-sub">{study.summary}</p>
 
   <div class="study-meta">
     {study.stack.map((item) => (
@@ -58,26 +54,7 @@ const { study } = Astro.props;
   </p>
 </NotionLayout>
 
-<style is:global>
-  .doc-title {
-    font-size: 24px;
-    font-weight: 500;
-    letter-spacing: -0.022em;
-    line-height: 1.3;
-    padding: 0 0 12px;
-    color: var(--notion-ink);
-  }
-  .doc-title .age {
-    color: var(--notion-faint);
-    font-weight: 400;
-  }
-  .doc-sub {
-    font-size: 15px;
-    line-height: 1.6;
-    color: var(--notion-muted);
-    margin: 0 0 16px;
-    max-width: 620px;
-  }
+<style>
   .study-meta {
     display: flex;
     flex-wrap: wrap;
@@ -87,7 +64,7 @@ const { study } = Astro.props;
   .chip {
     font-size: 12px;
     padding: 2px 8px;
-    border: 1px solid var(--notion-border, #d0d7de40);
+    border: 1px solid var(--notion-rule);
     border-radius: 999px;
     color: var(--notion-muted);
     white-space: nowrap;
@@ -117,7 +94,7 @@ const { study } = Astro.props;
   }
   .decision {
     padding-left: 12px;
-    border-left: 2px solid var(--notion-border, #d0d7de40);
+    border-left: 2px solid var(--notion-rule);
     margin: 0 0 16px;
   }
   .study-links {

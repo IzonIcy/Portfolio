@@ -1,5 +1,6 @@
 ---
 import NotionLayout from '@/layouts/NotionLayout.astro';
+import BackLink from '@/components/BackLink.astro';
 import { fetchProjects } from '@/lib/github';
 
 const { projects, source } = await fetchProjects();
@@ -9,12 +10,7 @@ const { projects, source } = await fetchProjects();
   title="Projects"
   description="Open source projects, live from GitHub."
 >
-  <a class="page-back" href="/">
-    <span class="back-arrow" aria-hidden="true">
-      ↩
-    </span>
-    Index
-  </a>
+  <BackLink href="/" />
   <div class="doc-title">
     projects<span class="age">, {projects.length} repos</span>
   </div>
@@ -43,7 +39,7 @@ const { projects, source } = await fetchProjects();
 
 <style>
   .projects-source-note {
-    color: var(--text-secondary, #8b949e);
+    color: var(--notion-faint);
     font-size: 0.85rem;
     margin: 0.25rem 0 1.5rem;
   }
@@ -63,13 +59,13 @@ const { projects, source } = await fetchProjects();
     gap: 0.4rem;
     height: 100%;
     padding: 1rem 1.15rem;
-    border: 1px solid var(--border-color, #d0d7de40);
+    border: 1px solid var(--notion-rule);
     border-radius: 10px;
     text-decoration: none;
   }
 
   .project-card a:hover {
-    border-color: var(--accent, #58a6ff);
+    border-color: var(--notion-ink);
   }
 
   .project-name {
@@ -86,6 +82,6 @@ const { projects, source } = await fetchProjects();
     display: flex;
     gap: 1rem;
     font-size: 0.78rem;
-    color: var(--text-secondary, #8b949e);
+    color: var(--notion-faint);
   }
 </style>

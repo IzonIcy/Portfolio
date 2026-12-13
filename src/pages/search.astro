@@ -1,14 +1,10 @@
 ---
 import NotionLayout from '@/layouts/NotionLayout.astro';
+import BackLink from '@/components/BackLink.astro';
 ---
 
 <NotionLayout title="Search" description="Search resources and projects.">
-  <a class="page-back" href="/">
-    <span class="back-arrow" aria-hidden="true">
-      ↩
-    </span>
-    Index
-  </a>
+  <BackLink href="/" />
   <div class="doc-title">search</div>
 
   <link rel="stylesheet" href="/pagefind/pagefind-ui.css" />

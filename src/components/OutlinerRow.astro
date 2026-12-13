@@ -1,0 +1,245 @@
+---
+interface Props {
+  open?: boolean;
+  count?: number;
+}
+
+const { open = false, count } = Astro.props;
+const hasChildren = Astro.slots.has('children');
+---
+
+<div
+  class:list={[
+    'node',
+    hasChildren && 'has-children',
+    hasChildren && open && 'open',
+  ]}
+>
+  <div
+    class:list={['row', hasChildren && 'has-children']}
+    tabindex={hasChildren ? '0' : undefined}
+  >
+    <span class="bullet-cell">
+      <span class="bullet"></span>
+      {hasChildren && (
+        <span class="caret" aria-hidden="true">
+          <svg viewBox="0 0 8 8" fill="none">
+            <path
+              d="M2 1l4 3-4 3"
+              stroke="currentColor"
+              stroke-width="1.4"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            ></path>
+          </svg>
+        </span>
+      )}
+    </span>
+    <span class="label">
+      <slot />
+      {count !== undefined && <span class="count">{count}</span>}
+    </span>
+  </div>
+  {hasChildren && (
+    <div class="children">
+      <slot name="children" />
+    </div>
+  )}
+</div>
+
+<style is:global>
+  .node {
+    position: relative;
+  }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 18px 1fr;
+    column-gap: 12px;
+    align-items: flex-start;
+    padding: 2px 8px 2px 0;
+    border-radius: 4px;
+    cursor: text;
+    font-size: 15px;
+    line-height: 1.7;
+    transition: background var(--dur-quick) ease;
+  }
+
+  .row.has-children {
+    cursor: pointer;
+    transition:
+      background var(--dur-quick) ease,
+      transform var(--dur-quick) var(--ease-out-soft);
+  }
+  .row.has-children:active {
+    transform: scale(0.997);
+  }
+
+  .bullet-cell {
+    position: relative;
+    width: 18px;
+    height: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    cursor: pointer;
+  }
+  .bullet {
+    display: block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: var(--notion-ink);
+    box-sizing: border-box;
+    flex-shrink: 0;
+    transition:
+      opacity var(--dur-quick) ease,
+      transform 140ms var(--ease-out-soft);
+  }
+  .bullet-cell:active .bullet {
+    transform: scale(0.7);
+    transition: transform 100ms var(--ease-out-soft);
+  }
+
+  .node.has-children:not(.open) > .row > .bullet-cell > .bullet {
+    background: transparent;
+    border: 1.5px solid var(--notion-ink);
+    width: 9px;
+    height: 9px;
+  }
+
+  .caret {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    opacity: 0;
+    color: var(--notion-faint);
+    transition: opacity var(--dur-quick) ease;
+    pointer-events: none;
+  }
+  .caret svg {
+    width: 8px;
+    height: 8px;
+    display: block;
+    transition: transform var(--dur-normal) var(--ease-out-soft);
+  }
+  .node.open > .row > .bullet-cell > .caret svg {
+    transform: rotate(90deg);
+  }
+
+  .label {
+    min-width: 0;
+    color: var(--notion-ink);
+  }
+  .label .meta {
+    color: var(--notion-faint);
+    font-weight: 400;
+    padding-left: 8px;
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .node.has-children:not(.open) > .row > .label > .count {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  .label .count {
+    display: inline-block;
+    padding-left: 10px;
+    font-size: 12px;
+    color: var(--notion-faint);
+    font-variant-numeric: tabular-nums;
+    opacity: 0;
+    transform: translateX(-2px);
+    transition:
+      opacity var(--dur-normal) ease 60ms,
+      transform var(--dur-normal) ease 60ms;
+  }
+  .label .count::before {
+    content: '· ';
+    color: var(--notion-faint);
+  }
+
+  .children {
+    position: relative;
+    margin-left: 26px;
+    padding-left: 0;
+    overflow: hidden;
+    transition:
+      max-height 260ms var(--ease-out-soft),
+      opacity var(--dur-normal) ease;
+  }
+  .node:not(.open) > .children {
+    max-height: 0;
+    opacity: 0;
+    pointer-events: none;
+  }
+  .node.open > .children {
+    max-height: 1200px;
+    opacity: 1;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .row:hover {
+      background: var(--notion-row-hover);
+    }
+    .row:hover .bullet {
+      transform: scale(1.4);
+    }
+    .node.has-children > .row:hover > .bullet-cell > .bullet {
+      opacity: 0;
+    }
+    .node.has-children > .row:hover > .bullet-cell > .caret {
+      opacity: 1;
+    }
+  }
+
+  @media (pointer: coarse) {
+    .bullet-cell::after {
+      content: '';
+      position: absolute;
+      inset: -10px;
+    }
+    .row {
+      min-height: 36px;
+    }
+  }
+
+  .row.has-children,
+  .bullet-cell,
+  .caret {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+</style>
+
+<script>
+  function wire() {
+    document
+      .querySelectorAll<HTMLElement>('.node.has-children')
+      .forEach((node) => {
+        if (node.dataset.wired) return;
+        node.dataset.wired = '1';
+        const row = node.querySelector<HTMLElement>(':scope > .row');
+        if (!row) return;
+        row.addEventListener('click', (event) => {
+          if (event.target instanceof Element && event.target.closest('a')) {
+            return;
+          }
+          node.classList.toggle('open');
+        });
+        row.addEventListener('keydown', (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            node.classList.toggle('open');
+          }
+        });
+      });
+  }
+
+  wire();
+  document.addEventListener('astro:after-swap', wire);
+</script>
