@@ -24,7 +24,7 @@ export const caseStudies: CaseStudy[] = [
     decisions: [
       {
         title: "Two targets, one boundary",
-        body: "MistCore imports no AppKit. Config parsing, layout, and the engine run headlessly, so they are testable without a window on screen. The app target owns accessibility and the event tap, which is the only part that needs a logged-in desktop.",
+        body: "MistCore holds the logic without opening a window. Config parsing, layout, and the engine run headlessly, so they are testable without a window on screen. Accessibility discovery and the event tap live in MistCore too, but they need the AX permission and a logged-in desktop, so the 108 tests stay on the pure half. The app target is a thin menu-bar shell.",
       },
       {
         title: "Reconcile, do not diff objects",
@@ -85,8 +85,8 @@ export const caseStudies: CaseStudy[] = [
         body: "Escape sequences are parsed by vt100 so the effort goes into screen state and rendering instead of reimplementing a parser as a first project. The rendering, scrollback search, and span coalescing are mine.",
       },
       {
-        title: "A small C bridge for chrome",
-        body: "Tab and window chrome state crosses an FFI boundary compiled by the build script. That kept platform window code out of the Rust logic, which is why the tab state machine is unit tested.",
+        title: "Chrome state in Rust",
+        body: "Tab and window chrome state lives in chrome.rs, a plain Rust module with no FFI. It holds the active tab and the maximized flag, and it passes the tab count in on every read, so closing a tab cannot leave a stale count. The state machine is unit tested, and the old C bridge is gone.",
       },
     ],
     result:
