@@ -15,6 +15,14 @@ updates:
       - dependency-name: 'typescript'
         update-types:
           - 'version-update:semver-major'
+      # css-what 8 is ESM-only and svgo pins css-select 6, which loads the
+      # commonjs build, so forcing the fix breaks the build. All three advisories
+      # are parse-time over local SVGs at build time, never over request input.
+      # Revisit when svgo moves to css-what 8.
+      # https://github.com/advisories/GHSA-4x64-245j-54h4
+      # https://github.com/advisories/GHSA-2xp8-p559-r942
+      # https://github.com/advisories/GHSA-9j36-46c5-8qff
+      - dependency-name: 'css-what'
 
   - package-ecosystem: github-actions
     directory: '/'
