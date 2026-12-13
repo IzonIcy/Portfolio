@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site. Astro 7, React only where interactivity is needed, Tailwind 4. Deployed on Vercel.
+Personal site. Astro 7 and TypeScript, with plain CSS. Deployed on Vercel.
 
 ## Commands
 
