@@ -1,10 +1,9 @@
 ---
 interface Props {
   href: string;
-  external?: boolean;
 }
 
-const { href, external } = Astro.props;
+const { href } = Astro.props;
 /* Treat anything with a hostname that isn't exactly the deployed site as
    external — other hosts are separate sites and deserve the ↗ arrow. */
 function detectExternal(url: string): boolean {
@@ -16,7 +15,7 @@ function detectExternal(url: string): boolean {
     return false;
   }
 }
-const isExternal = external ?? detectExternal(href);
+const isExternal = detectExternal(href);
 ---
 
 <a
