@@ -15,7 +15,7 @@ Personal site. Built with Astro because I wanted something fast that doesn't shi
 
 ## Stack
 
-Astro 7, React 19 (where I actually need interactivity), Tailwind CSS. Deployed on Vercel.
+Astro 7, TypeScript, plain CSS. Deployed on Vercel.
 
 ## Run it
 
@@ -30,10 +30,9 @@ npm run build   # static site to dist/
 ```
 src/
 ├── pages/          # routes: index, work, projects, resources, search
-├── components/     # astro + react components
+├── components/     # astro components
 ├── layouts/        # page shells
 ├── data/           # structured content (work history, resources)
-└── styles/         # tailwind + prose overrides
 ```
 
 ## Why Astro?

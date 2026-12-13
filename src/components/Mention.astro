@@ -1,10 +1,9 @@
 ---
 interface Props {
   href: string;
-  external?: boolean;
 }
 
-const { href, external } = Astro.props;
+const { href } = Astro.props;
 /* Treat anything with a hostname that isn't exactly the deployed site as
    external — other hosts are separate sites and deserve the ↗ arrow. */
 function detectExternal(url: string): boolean {
@@ -16,7 +15,7 @@ function detectExternal(url: string): boolean {
     return false;
   }
 }
-const isExternal = external ?? detectExternal(href);
+const isExternal = detectExternal(href);
 ---
 
 <a
@@ -38,12 +37,11 @@ const isExternal = external ?? detectExternal(href);
     text-decoration: none;
     padding: 0 4px;
     border-radius: 4px;
-    background: var(--notion-tint, rgba(24, 24, 27, 0.05));
-    box-shadow: inset 0 -1px 0 var(--notion-tint-strong, rgba(24, 24, 27, 0.06));
+    background: var(--notion-tint);
+    box-shadow: inset 0 -1px 0 var(--notion-tint-strong);
     transition:
-      background var(--dur-quick, 140ms) ease,
-      transform var(--dur-normal, 180ms)
-        var(--ease-out-soft, cubic-bezier(0.2, 0.7, 0.2, 1));
+      background var(--dur-quick) ease,
+      transform var(--dur-normal) var(--ease-out-soft);
     -webkit-box-decoration-break: clone;
     box-decoration-break: clone;
   }
@@ -67,7 +65,7 @@ const isExternal = external ?? detectExternal(href);
   }
   @media (hover: hover) and (pointer: fine) {
     .mention:hover {
-      background: var(--notion-tint-hover, rgba(24, 24, 27, 0.09));
+      background: var(--notion-tint-hover);
       transform: translateY(-1px);
     }
     .mention:hover .mention-arrow {
@@ -77,7 +75,7 @@ const isExternal = external ?? detectExternal(href);
   }
   .mention:active {
     transform: translateY(0);
-    transition-duration: var(--dur-quick, 80ms);
+    transition-duration: var(--dur-quick);
   }
   .mention:visited {
     color: var(--notion-muted);
@@ -95,7 +93,7 @@ const isExternal = external ?? detectExternal(href);
     outline: 2px solid var(--notion-ink);
     outline-offset: 2px;
     border-radius: 4px;
-    background: var(--notion-tint-hover, rgba(24, 24, 27, 0.09));
+    background: var(--notion-tint-hover);
   }
   .mention:focus:not(:focus-visible) {
     outline: none;
@@ -110,8 +108,8 @@ const isExternal = external ?? detectExternal(href);
     background-color: currentColor;
     opacity: 0.55;
     transition:
-      opacity var(--dur-quick, 160ms) ease,
-      transform var(--dur-quick, 160ms) ease;
+      opacity var(--dur-quick) ease,
+      transform var(--dur-quick) ease;
     -webkit-mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'><path d='M3.2 7L7 3.2M7 3.2H3.9M7 3.2V6.3' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
     mask-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10' fill='none'><path d='M3.2 7L7 3.2M7 3.2H3.9M7 3.2V6.3' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/></svg>");
     -webkit-mask-repeat: no-repeat;

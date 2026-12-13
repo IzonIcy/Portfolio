@@ -1,5 +1,6 @@
 import { OGImageRoute } from 'astro-og-canvas';
 import type { OGImageOptions } from 'astro-og-canvas';
+import { caseStudies } from '@/data/caseStudies';
 
 // Generates a 1200x630 PNG per page at /og/<route>.png so every link gets
 // a real card image instead of the single static og.webp.
@@ -20,6 +21,8 @@ const STATIC_PAGES: Record<string, PageMeta> = {
     title: 'Projects',
     description: 'Open source, live from GitHub.',
   },
+  search: { title: 'Search', description: 'Search resources and projects.' },
+  404: { title: '404', description: 'Page not found.' },
 };
 
 function imageOptions(page: PageMeta): OGImageOptions {
@@ -38,13 +41,19 @@ function imageOptions(page: PageMeta): OGImageOptions {
   };
 }
 
-// This version of astro-og-canvas takes a plain pages object (not a loader
-// function), so hand it the static set directly.
-const PAGES: Record<string, PageMeta> = { ...STATIC_PAGES };
+const PAGES: Record<string, PageMeta> = {
+  ...STATIC_PAGES,
+  ...Object.fromEntries(
+    caseStudies.map((study) => [
+      `projects/${study.slug}`,
+      { title: study.title, description: study.summary },
+    ]),
+  ),
+};
 
 export const { getStaticPaths, GET } = await OGImageRoute({
   pages: PAGES,
-  // Flat slugs ("projects.png") avoid file/dir collisions between
+  // Flat slugs ("projects-mist.png") avoid file/dir collisions between
   // top-level pages and nested routes, and give images real extensions.
   getSlug: (path) => `${path.replaceAll('/', '-')}.png`,
   getImageOptions: (_path, page) => imageOptions(page),
