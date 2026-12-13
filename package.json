@@ -28,10 +28,5 @@
   "engines": {
     "node": ">=22"
   },
-  "packageManager": "pnpm@10.31.0",
-  "pnpm": {
-    "overrides": {
-      "@tailwindcss/typography>postcss-selector-parser": "7.1.6"
-    }
-  }
+  "packageManager": "pnpm@10.31.0"
 }

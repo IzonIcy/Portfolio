@@ -30,7 +30,7 @@ npm run build   # static site to dist/
 ```
 src/
 ├── pages/          # routes: index, work, projects, resources, search
-├── components/     # astro + react components
+├── components/     # astro components
 ├── layouts/        # page shells
 ├── data/           # structured content (work history, resources)
 ```
