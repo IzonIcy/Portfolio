@@ -32,7 +32,7 @@ src/
 ├── pages/          # routes: index, work, projects, resources, search
 ├── components/     # astro components
 ├── layouts/        # page shells
-├── data/           # structured content (work history, resources)
+├── data/           # structured content (work history, case studies, resources)
 ```
 
 ## Why Astro?

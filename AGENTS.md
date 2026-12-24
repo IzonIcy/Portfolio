@@ -20,7 +20,7 @@ Do not run the dev server as part of verification. `pnpm build` and `pnpm check`
 src/pages/       routes: index, work, projects, resources, search, 404
 src/components/  shared components
 src/layouts/     page shells
-src/data/        structured content: work history, resources, command palette
+src/data/        structured content: work history, case studies, resources
 src/lib/github.ts  fetches projects from the GitHub API at build time
 public/          static assets
 ```
