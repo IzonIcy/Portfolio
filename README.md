@@ -20,9 +20,9 @@ Astro 7, TypeScript, plain CSS. Deployed on Vercel.
 ## Run it
 
 ```bash
-npm install
-npm run dev     # localhost:4321
-npm run build   # static site to dist/
+pnpm install
+pnpm dev     # localhost:4321
+pnpm build   # static site to dist/
 ```
 
 ## Structure
