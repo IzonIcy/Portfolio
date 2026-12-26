@@ -912,6 +912,21 @@ const isActive = (href: string) => {
           let cx = -100,
             cy = -100;
           let visible = false;
+          let rafId = 0;
+
+          function apply() {
+            cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
+          }
+
+          function kick() {
+            if (reduced) {
+              cx = mx;
+              cy = my;
+              apply();
+              return;
+            }
+            if (!rafId) rafId = requestAnimationFrame(draw);
+          }
 
           function onMove(e) {
             mx = e.clientX;
@@ -930,6 +945,7 @@ const isActive = (href: string) => {
             } else {
               cursor.classList.remove('grow', 'text');
             }
+            kick();
           }
           document.addEventListener('mousemove', onMove, { passive: true });
           document.addEventListener('mousedown', function () {
@@ -944,17 +960,18 @@ const isActive = (href: string) => {
           });
 
           function draw() {
-            if (reduced) {
+            rafId = 0;
+            cx += (mx - cx) * 0.35;
+            cy += (my - cy) * 0.35;
+            if (Math.abs(mx - cx) <= 0.1 && Math.abs(my - cy) <= 0.1) {
               cx = mx;
               cy = my;
-            } else {
-              cx += (mx - cx) * 0.35;
-              cy += (my - cy) * 0.35;
+              apply();
+              return;
             }
-            cursor.style.transform = 'translate3d(' + cx + 'px,' + cy + 'px,0)';
-            requestAnimationFrame(draw);
+            apply();
+            rafId = requestAnimationFrame(draw);
           }
-          draw();
         })();
       })();
     </script>
